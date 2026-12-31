@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+
+% Codificación e idioma
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+
+% Diseño de página
+\usepackage[a4paper, margin=2cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{parskip}
+
+% Matemáticas y gráficos
+\usepackage{amsmath, amssymb}
+\usepackage{tikz}
+\usetikzlibrary{babel, arrows.meta}
+
+% Encabezado y pie de página
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Departamento de Matemáticas}
+\rhead{\small Curso 2026--2027}
+\cfoot{\small Página \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Macro para enunciados de ejercicios
+\newcommand{\ejercicio}[2]{%
+    \vspace{0.6em}
+    \noindent\textbf{Ejercicio #1} \textit{(#2 puntos)}\par\vspace{0.2em}
+}
+
+\begin{document}
+
+% --- CABECERA DEL EXAMEN ---
+\begin{center}
+    {\Large\bfseries EXAMEN DE MATEMÁTICAS} \\[0.3em]
+    {\large Tema X: Funciones y gráficas}
+\end{center}
+
+\vspace{0.3em}
+\noindent
+\fbox{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+        \vspace{0.3em}
+        \textbf{Nombre y apellidos:} \hrulefill \\[0.8em]
+        \textbf{Curso y grupo:} \underline{\hspace{4cm}} \hfill
+        \textbf{Fecha:} \underline{\hspace{3.5cm}} \hfill
+        \textbf{Nota:} \underline{\hspace{2cm}}
+        \vspace{0.3em}
+    }%
+}
+
+\vspace{0.6em}
+\noindent\textit{\small Instrucciones: Justifica todos los pasos. Se valorará la claridad, el orden y la correcta notación matemática.}
+\vspace{0.4em}
+\hrule
+\vspace{0.6em}
+
+% --- EJERCICIO DE EJEMPLO CON GRÁFICA EN TIKZ ---
+\ejercicio{1}{4}
+Observa la gráfica de la función cuadrática $f(x) = \dfrac{1}{2}x^2 - 2$ representada a continuación y responde a las preguntas:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    % Cuadrícula
+    \draw[help lines, color=gray!30, step=1] (-4,-3) grid (4,4);
+
+    % Ejes coordenados
+    \draw[-{Stealth[length=2.5mm]}, thick] (-4.3,0) -- (4.4,0) node[right] {$x$};
+    \draw[-{Stealth[length=2.5mm]}, thick] (0,-3.3) -- (0,4.4) node[above] {$y$};
+
+    % Marcas en los ejes
+    \foreach \x in {-4,-3,-2,-1,1,2,3,4}
+        \draw (\x,0.1) -- (\x,-0.1) node[below, font=\footnotesize] {$\x$};
+    \foreach \y in {-3,-2,-1,1,2,3,4}
+        \draw (0.1,\y) -- (-0.1,\y) node[left, font=\footnotesize] {$\y$};
+
+    % Gráfica de f(x) = 0.5*x^2 - 2
+    \draw[domain=-3.4:3.4, smooth, variable=\x, blue!80!black, very thick]
+        plot ({\x}, {0.5*\x*\x - 2});
+
+    % Puntos destacados (vértice y cortes con el eje X)
+    \fill[red!80!black] (0,-2) circle (2.2pt) node[below right, font=\footnotesize] {$V(0,-2)$};
+    \fill[red!80!black] (-2,0) circle (2.2pt);
+    \fill[red!80!black] (2,0) circle (2.2pt);
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=\alph*)]
+    \item Indica el dominio y el recorrido de la función $f(x)$.
+    \item Señala las coordenadas de los puntos de corte con los ejes y del vértice.
+    \item Estudia los intervalos de crecimiento y decrecimiento.
+\end{enumerate}
+
+% --- EJERCICIO DE EJEMPLO CON AMSMATH ---
+\ejercicio{2}{3}
+Resuelve las siguientes ecuaciones y simplifica el resultado cuando sea posible:
+\begin{enumerate}[label=\alph*)]
+    \item $2x^2 - 5x - 3 = 0$
+    \item $\dfrac{x - 1}{2} + \dfrac{2x + 3}{4} = \dfrac{5}{2}$
+\end{enumerate}
+
+\end{document}

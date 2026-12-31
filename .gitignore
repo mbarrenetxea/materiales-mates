@@ -1,0 +1,41 @@
+# Archivos auxiliares y temporales generados por LaTeX
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.brf
+*.dvi
+*.fdb_latexmk
+*.fls
+*.glo
+*.gls
+*.idx
+*.ilg
+*.ind
+*.loa
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.pre
+*.ps
+*.run.xml
+*.sav
+*.snm
+*.synctex.gz
+*.synctex(busy)
+*.thm
+*.toc
+*.vrb
+*.xdv
+*.bak
+
+# Conservar explícitamente los PDFs generados
+!*.pdf
+
+# Archivos del sistema operativo y editores
+.DS_Store
+Thumbs.db
+*~
+*.swp

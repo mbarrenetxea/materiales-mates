@@ -1,0 +1,69 @@
+name: Compilar LaTeX a PDF
+
+on:
+  push:
+    paths:
+      - '**/*.tex'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-latex:
+    name: Detectar y compilar archivos .tex modificados
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detectar archivos .tex añadidos o modificados
+        id: changed
+        shell: bash
+        run: |
+          BEFORE="${{ github.event.before }}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+            FILES=$(find . -type f -name '*.tex' | sed 's|^\./||' | sort)
+          else
+            FILES=$(git -c core.quotepath=false diff --name-only --diff-filter=AM "$BEFORE" "${{ github.sha }}" -- '*.tex')
+          fi
+
+          if [ -z "$FILES" ]; then
+            echo "No se encontraron archivos .tex modificados o añadidos."
+            echo "has_files=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Archivos .tex a compilar:"
+            echo "$FILES"
+            echo "has_files=true" >> "$GITHUB_OUTPUT"
+            {
+              echo "tex_files<<EOF"
+              echo "$FILES"
+              echo "EOF"
+            } >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Compilar archivos .tex a PDF
+        if: steps.changed.outputs.has_files == 'true'
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: ${{ steps.changed.outputs.tex_files }}
+          work_in_root_file_dir: true
+
+      - name: Hacer commit y push de los PDFs generados
+        if: steps.changed.outputs.has_files == 'true'
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -- '*.pdf'
+
+          if git diff --cached --quiet; then
+            echo "No hay cambios en los archivos PDF."
+          else
+            git commit -m "chore: compilar PDFs automáticamente [skip ci]"
+            git push
+          fi
